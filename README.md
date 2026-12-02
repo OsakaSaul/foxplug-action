@@ -9,6 +9,12 @@ A GitHub Action that writes your project's latest update from what you actually 
 
 It posts nowhere else. No FoxPlug account and no secrets are needed.
 
+## Set up in 3 lines
+
+1. Add the workflow below as `.github/workflows/foxplug-update.yml` (it includes `permissions: { contents: write }`).
+2. Run it once from the **Actions** tab (it has a manual "Run workflow" button).
+3. Open the draft release it left under **Releases**, edit it, and press Publish when you are happy. More about FoxPlug: [foxplug.com](https://foxplug.com/?utm_source=gh_action "FoxPlug")
+
 Which one to use: this action writes a weekly update into your repository with no account; [FoxPlug Changelog and Launch Posts](https://github.com/OsakaSaul/foxplug-changelog-action "The other FoxPlug action: each release or push goes into your FoxPlug project") sends each release or push into a FoxPlug project, where you approve the changelog entry and posts.
 
 Want it without a workflow file, for private repos too, with a changelog page and posts ready to share? Use the hosted version at [foxplug.com](https://foxplug.com/?utm_source=gh_action "FoxPlug, the hosted version of this action").
@@ -64,7 +70,7 @@ The token never leaves the runner. FoxPlug receives only your repository's addre
 This uses the same free path as the "Paste your GitHub repo" box on foxplug.com, with the same limits:
 
 - **Public repositories only.** On a private or internal repo the action stops with an error before anything is sent. To write updates from a private repo, connect it in a FoxPlug account.
-- A few tries per runner address per day, and a shared daily limit across everyone. When a limit is reached the step fails with the reason, and the next scheduled run tries again.
+- 3 tries per runner address per day (a try that ends with "no update" counts too), and a shared daily limit across everyone. GitHub-hosted runners share addresses, so on a busy day the step can fail with the reason "ip_cap"; nothing is written, and the next scheduled run tries again. A weekly schedule keeps you well inside the limit.
 - The same repository asked again within 6 hours gets the same update back.
 - If the repo has too little recent activity to write about, the step succeeds, writes nothing and says why.
 
